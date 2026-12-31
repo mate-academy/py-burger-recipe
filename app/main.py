@@ -24,7 +24,7 @@ class Number(Validator):
         self.max_value = max_value
 
     def validate(self, value: Any) -> None:
-        if not isinstance(value, int) or isinstance(value, float):
+        if not isinstance(value, int) or isinstance(value, bool):
             raise TypeError("Quantity should be integer.")
 
         if value < self.min_value or value > self.max_value:
@@ -34,14 +34,12 @@ class Number(Validator):
 
 
 class OneOf(Validator):
-    def __init__(self, options: list) -> None:
+    def __init__(self, options: tuple) -> None:
         self.options = options
 
     def validate(self, value: Any) -> None:
         if value not in self.options:
-            raise ValueError(
-                f"Expected {value} to be one of "
-                f"('ketchup', 'mayo', 'burger').")
+            raise ValueError(f"Expected {value} to be one of {self.options}.")
 
 
 class BurgerRecipe:
@@ -50,7 +48,7 @@ class BurgerRecipe:
     tomatoes = Number(0, 3)
     cutlets = Number(1, 3)
     eggs = Number(0, 2)
-    sauce = OneOf(["ketchup", "mayo", "burger"])
+    sauce = OneOf(("ketchup", "mayo", "burger"))
 
     def __init__(
             self,
